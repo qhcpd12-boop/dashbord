@@ -1,29 +1,25 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Theme, Lang, UserSettings } from '../types/settings';
+import { UserSettings } from '@/types/settings';
 
 const initialState: UserSettings = {
   theme: 'light',
   lang: 'ko',
 };
 
-const settingsSlice = createSlice({
+export const settingsSlice = createSlice({
   name: 'settings',
   initialState,
   reducers: {
+    // 💡 [과제 2] 테마를 토글하는 기능을 완성하세요 (light <-> dark)
     toggleTheme: (state) => {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
     },
-    toggleLang: (state) => {
-      state.lang = state.lang === 'ko' ? 'en' : 'ko';
-    },
-    setTheme: (state, action: PayloadAction<Theme>) => {
-      state.theme = action.payload;
-    },
-    setLang: (state, action: PayloadAction<Lang>) => {
+    // 💡 [과제 3] 외부에서 전달받은 값(payload)으로 언어를 변경하세요
+    setLanguage: (state, action: PayloadAction<UserSettings['lang']>) => {
       state.lang = action.payload;
     }
   },
 });
 
-export const { toggleTheme, toggleLang, setTheme, setLang } = settingsSlice.actions;
+export const { toggleTheme, setLanguage } = settingsSlice.actions;
 export default settingsSlice.reducer;
